@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORBITAL | Exploration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#6d0061",
+              "on-primary-fixed-variant": "#005762",
+              "surface-tint": "#81ecff",
+              "error-container": "#a70138",
+              "outline-variant": "#48474a",
+              "secondary-fixed": "#d8caff",
+              "on-background": "#fffbfe",
+              "on-surface": "#fffbfe",
+              "surface-container-lowest": "#000000",
+              "secondary-fixed-dim": "#cabaff",
+              "inverse-surface": "#fcf8fb",
+              "outline": "#767578",
+              "on-secondary-fixed-variant": "#591bdc",
+              "on-primary": "#005762",
+              "inverse-primary": "#006976",
+              "on-tertiary-fixed": "#33002d",
+              "secondary": "#a68cff",
+              "tertiary-fixed": "#ff85e4",
+              "on-error-container": "#ffb2b9",
+              "surface-container-highest": "#262529",
+              "on-primary-container": "#004d57",
+              "secondary-container": "#591adc",
+              "primary": "#81ecff",
+              "on-secondary": "#25006b",
+              "surface-variant": "#262529",
+              "primary-dim": "#00d4ec",
+              "primary-fixed-dim": "#00d4ec",
+              "primary-fixed": "#00e3fd",
+              "on-tertiary": "#42003a",
+              "on-tertiary-container": "#1b0017",
+              "on-surface-variant": "#adaaad",
+              "secondary-dim": "#7e51ff",
+              "on-primary-fixed": "#003840",
+              "on-secondary-container": "#e4daff",
+              "surface-dim": "#0e0e10",
+              "tertiary-container": "#ff05e5",
+              "error": "#ff6e84",
+              "surface": "#0e0e10",
+              "primary-container": "#00e3fd",
+              "background": "#0e0e10",
+              "surface-container-high": "#1f1f22",
+              "on-error": "#490013",
+              "tertiary-fixed-dim": "#ff68e3",
+              "tertiary": "#ff59e3",
+              "surface-bright": "#2c2c2f",
+              "tertiary-dim": "#ff59e3",
+              "inverse-on-surface": "#565457",
+              "surface-container-low": "#131316",
+              "surface-container": "#19191c",
+              "error-dim": "#d73357",
+              "on-secondary-fixed": "#3b00a0"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #0e0e10;
+        background-image: radial-gradient(circle at 50% 50%, rgba(129, 236, 255, 0.05) 0%, transparent 80%);
+      }
+      .glass-panel {
+        background: rgba(31, 31, 34, 0.4);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(72, 71, 74, 0.15);
+      }
+      .hero-glow {
+        box-shadow: 0 0 100px -20px rgba(129, 236, 255, 0.2);
+      }
+      .hud-scanline {
+        background: linear-gradient(to bottom, transparent 50%, rgba(129, 236, 255, 0.02) 50%);
+        background-size: 100% 4px;
+      }
+      .star-field {
+        background-image: 
+          radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+          radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+          radial-gradient(1.5px 1.5px at 50px 160px, #fff, rgba(0,0,0,0)),
+          radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+          radial-gradient(1.5px 1.5px at 130px 80px, #fff, rgba(0,0,0,0)),
+          radial-gradient(1px 1px at 160px 120px, #fff, rgba(0,0,0,0));
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        opacity: 0.15;
+      }
+    </style>
+</head>
+<body class="font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<div class="fixed inset-0 star-field pointer-events-none z-0"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl dark:bg-[#0e0e10]/40 border-b border-primary/10">
+<div class="flex justify-between items-center px-8 py-4 max-w-[1920px] mx-auto">
+<a href="index.html" class="text-2xl font-bold tracking-tighter text-[#81ecff] font-headline uppercase">ORBITAL</a>
+<nav class="hidden md:flex items-center space-x-8 font-label tracking-tight text-sm uppercase">
+<a class="text-[#adaaad] hover:text-[#81ecff] transition-colors" href="orbital_missions/code1.html">Missions</a>
+<a class="text-[#adaaad] hover:text-[#81ecff] transition-colors" href="orbital_technology/code3.html">Technology</a>
+<a class="text-[#81ecff] border-b-2 border-[#81ecff] pb-1 font-bold" href="code.html">Exploration</a>
+</nav>
+<div class="flex items-center space-x-6">
+<button class="material-symbols-outlined text-[#81ecff] hover:bg-white/5 transition-all duration-300 p-2 rounded-full">search</button>
+<div class="relative flex items-center">
+<button class="material-symbols-outlined text-[#81ecff] hover:bg-white/5 transition-all duration-300 p-2 rounded-full" data-icon="account_circle" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">account_circle</button>
+<div id="mobile-menu" class="hidden absolute right-0 top-full mt-2 w-48 bg-surface-container-highest/90 backdrop-blur-md border border-outline-variant/30 rounded shadow-xl py-2 md:hidden z-[100]">
+<a class="px-4 py-3 text-xs font-['Space_Grotesk'] tracking-widest uppercase text-on-surface-variant hover:text-primary hover:bg-white/5 transition-colors block" href="orbital_missions/code1.html">Missions</a>
+<a class="px-4 py-3 text-xs font-['Space_Grotesk'] tracking-widest uppercase text-on-surface-variant hover:text-primary hover:bg-white/5 transition-colors block" href="orbital_technology/code3.html">Technology</a>
+<a class="px-4 py-3 text-xs font-['Space_Grotesk'] tracking-widest uppercase text-on-surface-variant hover:text-primary hover:bg-white/5 transition-colors block" href="code.html">Exploration</a>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-1.5 font-bold tracking-tighter active:scale-95 transition-transform font-label text-sm">LAUNCH</button>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-20">
+<!-- Hero: Mapping the Unknown -->
+<section class="relative min-h-[921px] flex items-center justify-center px-8 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover opacity-60 scale-110" data-alt="cinematic wide angle shot of a vibrant blue and purple nebula with millions of distant stars and cosmic dust clouds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwwNxBTa3xEfcHxViomz7xoJzGNtaS9RAWtK3LTmnuXCP9x6AZzRd7gIwT3kiCvh_2M4e18CzpMPUNBP_vapXMMhFd70q3nvstDVF38zfrKuCY6Oesyq5gJR09HeaY-UiqSMu8SNToBPbc3ThfxT3IlOwHwXhSWL7BrcwWS2YePzChKQUJuLaEttAWt35kvgdqZMbsAUGDeyjlUL1RoW30-FXNgWV-_bHY9m95IzDFcOChP-C5HJJVu3yTvJXh22cvJxybkJWuMa4g"/>
+<div class="absolute inset-0 bg-gradient-to-b from-background/20 via-background/60 to-background"></div>
+</div>
+<div class="relative z-10 text-center max-w-5xl mx-auto">
+<div class="inline-flex items-center space-x-3 mb-6 bg-surface-container-high/40 backdrop-blur-md px-4 py-1.5 border border-outline-variant/20 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label text-[10px] tracking-[0.2em] uppercase text-on-surface-variant">Deep Space Network Active</span>
+</div>
+<h1 class="font-headline text-7xl md:text-9xl font-bold tracking-tighter text-on-surface leading-[0.9] mb-8 uppercase">
+                    MAPPING <br/> <span class="text-primary italic">THE UNKNOWN</span>
+</h1>
+<p class="font-body text-xl text-on-surface-variant max-w-2xl mx-auto mb-12 leading-relaxed">
+                    Traversing the cosmic void with advanced algorithmic cartography. We are redefining the boundaries of the reachable universe, one light-year at a time.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="px-10 py-4 bg-primary text-on-primary font-bold tracking-tighter flex items-center gap-3 hover:shadow-[0_0_30px_rgba(129,236,255,0.4)] transition-all uppercase">
+                        VIEW STAR MAP
+                        <span class="material-symbols-outlined text-xl">travel_explore</span>
+</button>
+<button class="px-10 py-4 glass-panel text-primary font-bold tracking-tighter border border-primary/20 hover:bg-primary/5 transition-all uppercase">
+                        CORE TELEMETRY
+                    </button>
+</div>
+</div>
+<!-- HUD Elements -->
+<div class="absolute bottom-12 left-12 hidden lg:block font-label text-[10px] tracking-widest text-primary/40 space-y-2">
+<p>COORD: 48.8566° N, 2.3522° E</p>
+<p>SIGNAL: STABLE [144.02 MHz]</p>
+<p>BUFFER: 99.4% NOMINAL</p>
+</div>
+</section>
+<!-- Deep Space Probes -->
+<section class="py-32 px-8 max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-xl">
+<h2 class="font-headline text-4xl font-bold text-on-surface mb-4 uppercase">DEEP SPACE PROBES</h2>
+<p class="text-on-surface-variant">Active long-range reconnaissance missions currently transmitting data from beyond the heliopause.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-3 border border-outline-variant hover:border-primary transition-colors text-primary"><span class="material-symbols-outlined">west</span></button>
+<button class="p-3 border border-outline-variant hover:border-primary transition-colors text-primary"><span class="material-symbols-outlined">east</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Probe Card 1 -->
+<div class="group relative aspect-[16/10] overflow-hidden bg-surface-container border border-primary/5">
+<img alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="high-tech satellite probe with solar panels against the dark void of space and a distant crescent earth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLm3BPhCmv_AyVePI2nrvy_T-AF3U3LeOtSo1BKP0R__F5aVggm6FdoB7LjA6e8v0DOMCT2zqGJ4qiOYcP8C1_yTOM5L9Db3CvzypqhgTRFFzoozEcxKRcYc-aJOSTun_8YCgNmdXvEIcLUuFTAEZA3eGvzUmROxtGFF5DY-6zeXa1qOmpG3xDqDgVyaTJcIkVRdNhjdrVvn7ZyGABe7R89dLGFEMuKwGlc0AfqVeq8fAwbOMl3B8gQehyMhAB4tGNw4nKO8FpIw59"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<div class="flex justify-between items-end">
+<div>
+<span class="bg-tertiary/10 text-tertiary font-label text-[10px] tracking-widest px-2 py-0.5 mb-3 inline-block uppercase">MISSION: VOYAGER Z</span>
+<h3 class="font-headline text-3xl font-bold text-on-surface uppercase tracking-tight">VOYAGER Z</h3>
+</div>
+<div class="text-right font-label">
+<p class="text-[10px] text-on-surface-variant tracking-widest uppercase">VELOCITY</p>
+<p class="text-primary font-bold">62,000 KM/H</p>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/30 flex justify-between font-label text-sm">
+<span class="text-on-surface-variant uppercase tracking-widest">Distance from Earth</span>
+<span class="text-on-surface font-medium">23.4 Billion KM</span>
+</div>
+</div>
+</div>
+<!-- Probe Card 2 -->
+<div class="group relative aspect-[16/10] overflow-hidden bg-surface-container border border-primary/5">
+<img alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="modern deep space scout vessel with glowing engine core floating near a ringed gas giant planet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS5pJXFYm9I_bTFU7rSdKv-mfx4W3Fy0vZXpCZYD1LnxkIdIpxAy2U0KE3On3-keSnMDeMd4YZcmiWBjvL8xUm8ahJ-R8_hPPWqPhtJO45NosjiKENP8JpWLD-pXO2scMNLi0b2ioVh_DA6RvDJQBb_v-XrJxJJWxk5DtkXbtjn9xcagCT4o2LFOARJqDxBfn8g00uFUPDGxz8KQj1rI9HiySCwRU9uqlUTyReZhgyUXgQ3mmNgGp2KZOLVdN25K9DQtMKdY6SrL3P"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<div class="flex justify-between items-end">
+<div>
+<span class="bg-primary/10 text-primary font-label text-[10px] tracking-widest px-2 py-0.5 mb-3 inline-block uppercase">MISSION: ORION SCOUT</span>
+<h3 class="font-headline text-3xl font-bold text-on-surface uppercase tracking-tight">ORION SCOUT</h3>
+</div>
+<div class="text-right font-label">
+<p class="text-[10px] text-on-surface-variant tracking-widest uppercase">VELOCITY</p>
+<p class="text-primary font-bold">48,200 KM/H</p>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/30 flex justify-between font-label text-sm">
+<span class="text-on-surface-variant uppercase tracking-widest">Distance from Earth</span>
+<span class="text-on-surface font-medium">8.1 Billion KM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Exoplanet Discovery -->
+<section class="py-32 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-1/3 h-full bg-primary/5 blur-[120px] rounded-full translate-x-1/2"></div>
+<div class="max-w-[1440px] mx-auto px-8">
+<div class="mb-20">
+<span class="text-secondary font-label text-sm tracking-[0.3em] uppercase block mb-4">Habitability Index</span>
+<h2 class="font-headline text-5xl md:text-6xl font-bold text-on-surface uppercase tracking-tighter">EXOPLANET DISCOVERY</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Planet 1 -->
+<div class="flex flex-col group">
+<div class="relative w-full aspect-square mb-10">
+<div class="absolute inset-0 rounded-full bg-primary/10 blur-3xl group-hover:bg-primary/20 transition-all duration-700"></div>
+<img alt="" class="w-full h-full object-contain relative z-10 transition-transform duration-1000 group-hover:scale-110" data-alt="ultra realistic 3D render of a water-rich exoplanet with blue oceans and white clouds against black space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANaO-jLMS5GT_HlwyIwHYkwmlZKPZQnoei-TfxeZP2FJyqsnQAWlmugwIuG01mnPC2N4GdzIwwYi-3TEyk2i5UygiDZFOJGJhyBORLD09mhLFbwpNkWw53K_FIH3mqNUkhY6a-rrwgUs0n6rYHZE1QY8i-_iRhLsU8LwjwNCNw2z_m4dBo3ur7DPKwhuET8_ZfaHxFuhsFg9Ag5Htm0qqRKVv2G8iDocdcvhlKfv5qU7d9FWCJwjEmhaB2hx4o-wa9IGrXc-qRUC7K"/>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-4 flex items-center justify-between uppercase tracking-tight text-on-surface">
+                            K-742 ORIONIS
+                            <span class="text-primary text-[10px] font-label tracking-widest uppercase">94% SIMILARITY</span>
+</h4>
+<div class="space-y-4 font-label text-xs tracking-widest border-t border-outline-variant/30 pt-6">
+<div class="flex justify-between text-on-surface-variant">
+<span>ATMOSPHERE</span>
+<span class="text-on-surface">N2 / O2 / CO2</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>GRAVITY</span>
+<span class="text-on-surface">1.08 G</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>DISTANCE</span>
+<span class="text-on-surface">4.2 LY</span>
+</div>
+</div>
+</div>
+<!-- Planet 2 -->
+<div class="flex flex-col group">
+<div class="relative w-full aspect-square mb-10">
+<div class="absolute inset-0 rounded-full bg-secondary/10 blur-3xl group-hover:bg-secondary/20 transition-all duration-700"></div>
+<img alt="" class="w-full h-full object-contain relative z-10 transition-transform duration-1000 group-hover:scale-110" data-alt="3D render of a reddish rocky desert planet with massive canyons and thin atmosphere glowing purple at the edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-sNLxLMbeT-FRKkStj66Rb0EqAzkahboa-0Vnq0suB0WsP9ojHxYkpVYXAB-q6DYbHlnNZKCea2BRb-Qo3Qo3Xj5gZ9WPi4jh6v00Of4IpiCTs7nS_oJkgFdFWjr542ZbSigVjBr2EOBwmm_7WG20zd5Teh-BZvDOo1rkF0db504cvJNNisQ2NRtdbyekwSdpvrGrKh03v3d-nFH-QIKfQGKgXm7dmm9XFOc9kT0Z5c9V4gpWgGDCP50tRRgiUm4s7X3pnQi7B6Aa"/>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-4 flex items-center justify-between uppercase tracking-tight text-on-surface">
+                            VESPER-9
+                            <span class="text-secondary text-[10px] font-label tracking-widest uppercase">42% SIMILARITY</span>
+</h4>
+<div class="space-y-4 font-label text-xs tracking-widest border-t border-outline-variant/30 pt-6">
+<div class="flex justify-between text-on-surface-variant">
+<span>ATMOSPHERE</span>
+<span class="text-on-surface">AR / CH4 / HE</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>GRAVITY</span>
+<span class="text-on-surface">0.65 G</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>DISTANCE</span>
+<span class="text-on-surface">12.8 LY</span>
+</div>
+</div>
+</div>
+<!-- Planet 3 -->
+<div class="flex flex-col group">
+<div class="relative w-full aspect-square mb-10">
+<div class="absolute inset-0 rounded-full bg-tertiary/10 blur-3xl group-hover:bg-tertiary/20 transition-all duration-700"></div>
+<img alt="" class="w-full h-full object-contain relative z-10 transition-transform duration-1000 group-hover:scale-110" data-alt="3D render of a gas giant with swirling turquoise and gold cloud bands and a thin faint ring system" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc17_W57q2MSU5SZhHhNqt7H1WI5Qc3SdSGyWm6y6GzRhex9RcShHSv2yRqbx7GusChsVq_K95MQWoQpjf4u59OUkbhusTBBD5pZF5uEk2AGv5GX4HeEXEmVBzu2RBVsPacZV4ebaWgUKS_UnUZACzpPW8ixOKNX-ZuyCNwixc_xhrOoL7D3GTmtgewo3eg5x3g0oMvQeOyrjjHZmdY5cjC13NLZLYOwgNxHuDsdtb3_32NuGU2OJXToLBAd76ZtH2ucvWtfKeP4dq"/>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-4 flex items-center justify-between uppercase tracking-tight text-on-surface">
+                            CYGNUS PRIME
+                            <span class="text-tertiary text-[10px] font-label tracking-widest uppercase">NON-TERRESTRIAL</span>
+</h4>
+<div class="space-y-4 font-label text-xs tracking-widest border-t border-outline-variant/30 pt-6">
+<div class="flex justify-between text-on-surface-variant">
+<span>ATMOSPHERE</span>
+<span class="text-on-surface">H2 / HE / NH3</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>GRAVITY</span>
+<span class="text-on-surface">24.7 G</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>DISTANCE</span>
+<span class="text-on-surface">542 LY</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Galactic Cartography -->
+<section class="py-32 px-8 max-w-[1440px] mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="glass-panel p-2 rounded-lg relative overflow-hidden aspect-square border border-primary/20">
+<div class="absolute inset-0 hud-scanline pointer-events-none opacity-20"></div>
+<div class="absolute top-4 left-4 font-label text-[10px] tracking-widest text-primary z-20">SPECTRAL ANALYSIS :: B-TYPE STAR</div>
+<img alt="" class="w-full h-full object-cover opacity-80" data-alt="abstract cosmic data visualization showing coordinate grids over a starry galaxy field with light spectrum graphs overlaid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtwPaQLAfVYtA980tzRqgPV4pjtgRIDc7Sb-iKJ5byYxg_IGTZnocqEJCjuUkbZ29kCgF6Jp5lrTGqxAOQSRW0VmYHrBCuM8RO-Qja83AUD9ihu77z_o9YDdj6qV0MceTDliUxNfeksX4tAU4vcfzsXPqZI_NafDlBS5MDClJtLz9pTp8vU5xkMfAJSi8Tb_q-rYGEnrBMEZ_C4PoLYoMYw3cBfOAJRNcJQfQLEogeI0j4uelfcf_FB0pJllkumGMYLPBpbjlUy9O4"/>
+<div class="absolute bottom-8 right-8 flex flex-col gap-2 z-20">
+<div class="bg-primary h-1 w-24 shadow-[0_0_10px_#81ecff]"></div>
+<div class="bg-primary/40 h-1 w-16"></div>
+<div class="bg-primary/20 h-1 w-32"></div>
+</div>
+</div>
+</div>
+<div class="space-y-10">
+<h2 class="font-headline text-5xl font-bold text-on-surface leading-tight uppercase tracking-tight">PRECISION <br/>GALACTIC CARTOGRAPHY</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                        Our mapping protocol utilizes multi-spectral interferometry to resolve stellar structures at sub-milliarcsecond precision. This technology allows us to chart the Milky Way with unprecedented fidelity, identifying resource-rich zones and navigational hazards for future interstellar transit.
+                    </p>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<p class="text-primary font-headline text-4xl font-bold mb-2">12.4B</p>
+<p class="font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Objects Catalogued</p>
+</div>
+<div>
+<p class="text-secondary font-headline text-4xl font-bold mb-2">99.8%</p>
+<p class="font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Positional Accuracy</p>
+</div>
+</div>
+<button class="px-8 py-3 bg-white/5 border border-outline-variant hover:border-primary transition-all font-bold tracking-tighter uppercase text-sm font-label text-on-surface">
+                        Explore Methodology
+                    </button>
+</div>
+</div>
+</section>
+<!-- Join the Voyage -->
+<section class="py-32 px-8">
+<div class="max-w-4xl mx-auto glass-panel p-16 relative overflow-hidden text-center hero-glow">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-tertiary/10 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+<span class="material-symbols-outlined text-6xl text-primary mb-8" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<h2 class="font-headline text-5xl font-bold mb-6 uppercase tracking-tighter text-on-surface">JOIN THE VOYAGE</h2>
+<p class="text-on-surface-variant text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+                    The universe is vast, and the data is infinite. We invite citizen scientists and researchers to assist in classifying new celestial phenomena.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+<input class="bg-surface-container-high/60 backdrop-blur-md border border-outline-variant/30 focus:border-primary focus:ring-0 text-xs font-label tracking-widest px-6 py-4 w-full sm:w-80 text-on-surface placeholder:text-on-surface-variant/40" placeholder="ENTER ACCESS CODE OR EMAIL" type="email"/>
+<button class="bg-primary text-on-primary px-10 py-4 font-bold tracking-tighter hover:bg-primary-dim transition-colors uppercase">INITIALIZE CONNECTION</button>
+</div>
+<p class="mt-8 font-label text-[10px] text-on-surface-variant tracking-widest uppercase">Encryption Status: AES-256 ACTIVE</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-primary/10 bg-[#0e0e10] relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-10 w-full max-w-[1920px] mx-auto">
+<div class="text-xl font-black text-[#81ecff] font-headline uppercase mb-4 md:mb-0">ORBITAL</div>
+<div class="flex space-x-10 mb-6 md:mb-0">
+<a class="font-body text-[10px] tracking-[0.2em] uppercase text-[#adaaad] hover:text-[#00e3fd] transition-colors" href="#">Telemetry</a>
+<a class="font-body text-[10px] tracking-[0.2em] uppercase text-[#adaaad] hover:text-[#00e3fd] transition-colors" href="#">Privacy</a>
+<a class="font-body text-[10px] tracking-[0.2em] uppercase text-[#adaaad] hover:text-[#00e3fd] transition-colors" href="#">Protocol</a>
+<a class="font-body text-[10px] tracking-[0.2em] uppercase text-[#adaaad] hover:text-[#00e3fd] transition-colors" href="#">Contact</a>
+</div>
+<div class="font-body text-[10px] tracking-[0.2em] uppercase text-[#adaaad]">
+                © 2024 ORBITAL DEEP SPACE INITIATIVE. ALL SYSTEMS NOMINAL.
+            </div>
+</div>
+</footer>
+</body></html>
